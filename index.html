@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📸 摄影接单图生成器</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部工具栏 -->
+        <header class="toolbar">
+            <div class="toolbar-left">
+                <h1>📸 摄影接单图生成器</h1>
+            </div>
+            <div class="toolbar-center">
+                <div class="layout-selector">
+                    <label>布局:</label>
+                    <div class="layout-options">
+                        <button class="layout-btn active" data-layout="A" title="左右分栏式">
+                            <span class="layout-icon">▐▌</span>
+                            <span class="layout-label">A</span>
+                        </button>
+                        <button class="layout-btn" data-layout="B" title="上下式">
+                            <span class="layout-icon">▀▄</span>
+                            <span class="layout-label">B</span>
+                        </button>
+                        <button class="layout-btn" data-layout="C" title="卡片式">
+                            <span class="layout-icon">▣</span>
+                            <span class="layout-label">C</span>
+                        </button>
+                        <button class="layout-btn" data-layout="D" title="网格式">
+                            <span class="layout-icon">▦</span>
+                            <span class="layout-label">D</span>
+                        </button>
+                        <button class="layout-btn" data-layout="E" title="画廊式 (8:2)">
+                            <span class="layout-icon">▦▦</span>
+                            <span class="layout-label">E</span>
+                        </button>
+                        <button class="layout-btn" data-layout="F" title="瀑布流式 (8:2)">
+                            <span class="layout-icon">▥▧</span>
+                            <span class="layout-label">F</span>
+                        </button>
+                        <button class="layout-btn" data-layout="G" title="极简单列式 (8:2)">
+                            <span class="layout-icon">▨▨</span>
+                            <span class="layout-label">G</span>
+                        </button>
+                        <button class="layout-btn portrait-layout" data-layout="H" title="Cosplay海报 (9:16)">
+                            <span class="layout-icon">📱</span>
+                            <span class="layout-label">H</span>
+                        </button>
+                        <button class="layout-btn portrait-layout" data-layout="I" title="二次元约拍海报 (9:16)">
+                            <span class="layout-icon">🎭</span>
+                            <span class="layout-label">I</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="color-selector">
+                    <label>配色:</label>
+                    <select id="colorScheme">
+                        <option value="A">紫蓝渐变</option>
+                        <option value="B">专业蓝</option>
+                        <option value="C">优雅金</option>
+                        <option value="D">清新绿</option>
+                        <option value="E">浪漫粉</option>
+                        <option value="F">极简灰</option>
+                        <option value="G">暖橙色</option>
+                        <option value="H">经典黑白</option>
+                        <option value="I">樱花粉</option>
+                        <option value="J">薄荷绿</option>
+                        <option value="K">夜空蓝</option>
+                        <option value="L">日落橙</option>
+                    </select>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button class="btn-download" id="downloadBtn">
+                    📥 下载图片
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧编辑面板 -->
+            <aside class="editor-panel">
+                <!-- 上传作品照片 -->
+                <section class="editor-section">
+                    <h2 class="section-title">📁 上传作品照片</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-placeholder">
+                            <span class="upload-icon">📷</span>
+                            <p>拖拽图片到这里</p>
+                            <p class="upload-hint">或点击选择文件</p>
+                            <p class="upload-limit" id="uploadLimitText">最多10张，每张不超过10MB</p>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                    </div>
+                    <div class="thumbnail-grid" id="thumbnailGrid"></div>
+                </section>
+
+                <!-- 基本信息 -->
+                <section class="editor-section">
+                    <h2 class="section-title">📝 基本信息</h2>
+                    <div class="form-group">
+                        <label for="studioName">主标题</label>
+                        <input type="text" id="studioName" placeholder="例如：Cosplay 约拍" value="Cosplay 约拍">
+                    </div>
+                    <div class="form-group">
+                        <label for="photographerTitle">副标题</label>
+                        <input type="text" id="photographerTitle" placeholder="例如：专业二次元摄影" value="专业二次元摄影">
+                    </div>
+                    <div class="form-group">
+                        <label for="nickname">摄影师昵称</label>
+                        <input type="text" id="nickname" placeholder="例如：摄影小天使" value="摄影小天使">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">联系电话</label>
+                        <input type="text" id="contact" placeholder="例如：138-0000-0000" value="138-0000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="wechat">微信</label>
+                        <input type="text" id="wechat" placeholder="例如：cosplay_photo" value="cosplay_photo">
+                    </div>
+                    <div class="form-group">
+                        <label for="qq">QQ</label>
+                        <input type="text" id="qq" placeholder="例如：123456789" value="123456789">
+                    </div>
+                </section>
+
+                <!-- 二维码上传 -->
+                <section class="editor-section">
+                    <h2 class="section-title">📱 二维码</h2>
+                    <div class="form-group">
+                        <label for="scanPrompt">扫码提示文字</label>
+                        <input type="text" id="scanPrompt" placeholder="例如：扫码预约 · 先到先得" value="扫码预约 · 先到先得">
+                    </div>
+                    <div class="form-group">
+                        <label for="qrCodeUpload">二维码 1</label>
+                        <div class="qr-upload-area" id="qrUploadArea">
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">📷</span>
+                                <p>点击上传二维码</p>
+                                <p class="upload-hint">支持 JPG/PNG</p>
+                            </div>
+                            <input type="file" id="qrCodeUpload" accept="image/*" hidden>
+                        </div>
+                        <div class="qr-preview" id="qrPreview" style="display:none;">
+                            <img id="qrImage" alt="QR Code">
+                            <button class="btn-remove-qr" id="removeQrBtn">×</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="qrCodeUpload2">二维码 2</label>
+                        <div class="qr-upload-area" id="qrUploadArea2">
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">📷</span>
+                                <p>点击上传二维码</p>
+                                <p class="upload-hint">支持 JPG/PNG</p>
+                            </div>
+                            <input type="file" id="qrCodeUpload2" accept="image/*" hidden>
+                        </div>
+                        <div class="qr-preview" id="qrPreview2" style="display:none;">
+                            <img id="qrImage2" alt="QR Code">
+                            <button class="btn-remove-qr" id="removeQrBtn2">×</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 价目套餐 -->
+                <section class="editor-section">
+                    <h2 class="section-title">💰 价目套餐</h2>
+                    <div class="form-group">
+                        <label>套餐A</label>
+                        <div class="price-row">
+                            <input type="text" id="pkgAName" placeholder="套餐名称" value="基础场拍" class="pkg-name">
+                            <input type="text" id="pkgAPrice" placeholder="价格" value="¥299" class="pkg-price">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>套餐B</label>
+                        <div class="price-row">
+                            <input type="text" id="pkgBName" placeholder="套餐名称" value="标准场拍" class="pkg-name">
+                            <input type="text" id="pkgBPrice" placeholder="价格" value="¥499" class="pkg-price">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>套餐C</label>
+                        <div class="price-row">
+                            <input type="text" id="pkgCName" placeholder="套餐名称" value="精品场拍" class="pkg-name">
+                            <input type="text" id="pkgCPrice" placeholder="价格" value="¥799" class="pkg-price">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>套餐D</label>
+                        <div class="price-row">
+                            <input type="text" id="pkgDName" placeholder="套餐名称" value="全程跟拍" class="pkg-name">
+                            <input type="text" id="pkgDPrice" placeholder="价格" value="¥1299" class="pkg-price">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 服务说明 -->
+                <section class="editor-section">
+                    <h2 class="section-title">📋 服务说明</h2>
+                    <div class="form-group">
+                        <label for="serviceNote">服务说明文字</label>
+                        <textarea id="serviceNote" placeholder="输入服务说明...">漫展场拍 · 外景约拍 · 棚拍 · 7天交付精修 · 原片全送</textarea>
+                    </div>
+                </section>
+
+
+            </aside>
+
+            <!-- 右侧预览区域 -->
+            <aside class="preview-panel">
+                <div class="preview-header">
+                    <h2>实时预览</h2>
+                    <div class="preview-info">
+                        <span id="layoutInfo">布局: 左右分栏式</span>
+                        <span id="colorInfo">配色: 紫蓝渐变</span>
+                    </div>
+                </div>
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="previewCanvas" width="1200" height="800"></canvas>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- 下载进度提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/canvas-renderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
