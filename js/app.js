@@ -154,7 +154,7 @@ class App {
 
     handleFiles(files) {
         const maxFiles = layoutConfig[this.currentLayout]?.maxPhotos || 10;
-        const maxSize = 10 * 1024 * 1024; // 10MB
+        const maxSize = 30 * 1024 * 1024; // 30MB
 
         // 计算当前有效照片数（排除 null 空位）
         const currentCount = this.photos.filter(p => p).length;
@@ -175,7 +175,7 @@ class App {
 
         filesToProcess.forEach(file => {
             if (file.size > maxSize) {
-                showToast('图片大小不能超过10MB', 'error');
+                showToast('图片大小不能超过30MB', 'error');
                 return;
             }
 
@@ -275,7 +275,7 @@ class App {
         document.getElementById('layoutInfo').textContent = `布局: ${layoutNames[this.currentLayout]}`;
         // 更新上传限制提示
         const maxPhotos = layoutConfig[this.currentLayout]?.maxPhotos || 10;
-        document.getElementById('uploadLimitText').textContent = `最多${maxPhotos}张，每张不超过10MB`;
+        document.getElementById('uploadLimitText').textContent = `最多${maxPhotos}张，每张不超过30MB`;
     }
 
     updateColorInfo() {
